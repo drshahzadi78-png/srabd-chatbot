@@ -281,6 +281,40 @@
     return T().answers[a] || a;
   }
 
+  // ---------- polite backup answers (used when the server cannot be reached) ----------
+  var BACKUP = {
+    en: {
+      hello: "Wa alaikum assalam / Hello, Sir/Madam. Thank you for contacting SRABD. How may I help you? You may ask about our journals, submission, indexing, fees or review time.",
+      thanks: "You are most welcome, Sir/Madam. We wish you every success with your research.",
+      fees: "Thank you for your question, Sir/Madam. I do not have confirmed fee or waiver information at this moment. Kindly check the journal's author guidelines, or call **{p}** before submitting.",
+      review: "Thank you for your question, Sir/Madam. I do not have a confirmed review time at this moment. Kindly check the journal's author guidelines, or call **{p}**.",
+      other: "Thank you for your message, Sir/Madam. I am sorry, I am unable to give a detailed answer at this moment. Our team will be glad to assist you at **{p}** or through the [contact section](https://www.srabd.org/#contact)."
+    },
+    bn: {
+      hello: "ওয়ালাইকুম আসসালাম, স্যার/ম্যাডাম। SRABD-তে যোগাযোগ করার জন্য ধন্যবাদ। কীভাবে সহযোগিতা করতে পারি? জার্নাল, সাবমিশন, ইনডেক্সিং, ফি বা রিভিউ সময় সম্পর্কে জানতে পারেন।",
+      thanks: "আপনাকেও ধন্যবাদ, স্যার/ম্যাডাম। আপনার গবেষণার সর্বাঙ্গীণ সাফল্য কামনা করি।",
+      fees: "প্রশ্নের জন্য ধন্যবাদ, স্যার/ম্যাডাম। এই মুহূর্তে ফি বা ওয়েভারের নিশ্চিত তথ্য আমার কাছে নেই। সাবমিশনের আগে অনুগ্রহ করে জার্নালের লেখক নির্দেশিকা দেখুন অথবা **{p}** নম্বরে কল করুন।",
+      review: "প্রশ্নের জন্য ধন্যবাদ, স্যার/ম্যাডাম। এই মুহূর্তে রিভিউ সময়ের নিশ্চিত তথ্য আমার কাছে নেই। অনুগ্রহ করে জার্নালের লেখক নির্দেশিকা দেখুন অথবা **{p}** নম্বরে কল করুন।",
+      other: "আপনার বার্তার জন্য ধন্যবাদ, স্যার/ম্যাডাম। দুঃখিত, এই মুহূর্তে বিস্তারিত উত্তর দিতে পারছি না। আমাদের টিম আপনাকে সানন্দে সহযোগিতা করবে: **{p}** অথবা [যোগাযোগ সেকশন](https://www.srabd.org/#contact)।"
+    }
+  };
+  function backup(q) {
+    var s = q.toLowerCase().trim();
+    var bn = /[\u0980-\u09FF]/.test(s) || /\b(ami|amar|apnar|apnader|koto|kivabe|kibhabe|ache|chai|korbo|dhonnobad)\b/.test(s) || lang === "bn";
+    var L = bn ? "bn" : "en";
+    var key = "other";
+    var ans = null;
+    if (/\b(fee|fees|apc|charge|charges|cost|waiver|koto taka)\b|ফি|খরচ|ওয়েভার/.test(s)) key = "fees";
+    else if (/index|doaj|pubmed|scopus|web of science|ইনডেক্স/.test(s)) ans = "HOWCHECK";
+    else if (/review|কতদিন|কত সময়|রিভিউ/.test(s)) key = "review";
+    else if (/submi|সাবমিট|জমা/.test(s)) ans = "SUBMIT";
+    else if (/contact|phone|address|email|যোগাযোগ|ফোন|ঠিকানা/.test(s)) ans = "CONTACT";
+    else if (/\b(thanks|thank you|dhonnobad)\b|ধন্যবাদ/.test(s)) key = "thanks";
+    else if (/^(hi|hii+|hello|hey|salam|assalamu ?alaikum|good (morning|afternoon|evening))\b|^(হাই|হ্যালো|সালাম|আসসালামু)/.test(s)) key = "hello";
+    if (ans) return (bn ? "ধন্যবাদ, স্যার/ম্যাডাম।\n\n" : "Thank you, Sir/Madam.\n\n") + LANGS[L].answers[ans];
+    return BACKUP[L][key].replace("{p}", cfg.phone);
+  }
+
   function ask(question, localAnswer) {
     if (busy) return;
     question = String(question || "").trim();
@@ -294,8 +328,11 @@
       remember("assistant", local);
       return;
     }
-    if (!cfg.api) {
-      add("bot", "The chatbot is not connected yet (missing data-api).");
+    if (!cfg.api || cfg.api.indexOf("YOUR-SUBDOMAIN") !== -1) {
+      console.warn("SRABD chatbot: set data-api to your Cloudflare Worker URL.");
+      var offline = backup(question);
+      add("bot", offline);
+      remember("assistant", offline);
       return;
     }
 
@@ -325,9 +362,10 @@
       })
       .catch(function (e) {
         typing.remove();
-        add("bot", T().error(e.message, cfg.phone));
-        history.pop(); // drop the unanswered question so the next request stays valid
-        store("srabd_chat_history", history);
+        console.warn("SRABD chatbot:", e.message); // technical detail stays in the console
+        var fallback = backup(question);
+        add("bot", fallback);
+        remember("assistant", fallback);
       })
       .then(function () {
         busy = false;
