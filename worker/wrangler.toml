@@ -1,0 +1,9 @@
+name = "srabd-chatbot"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Websites allowed to call this worker (comma separated, no trailing slash).
+# Add your GitHub Pages address too if you want to test with the demo page,
+# e.g. https://YOUR-GITHUB-USERNAME.github.io
+ALLOWED_ORIGINS = "https://www.srabd.org,https://srabd.org"
