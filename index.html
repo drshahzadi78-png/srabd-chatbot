@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SRABD chatbot - test site</title>
+  <style>
+    body{margin:0;font-family:system-ui,'Noto Sans Bengali',Arial,sans-serif;color:#1e3f7a;background:linear-gradient(135deg,#b9d4c9,#c9ddb5);min-height:100vh}
+    main{max-width:760px;margin:0 auto;padding:10vh 20px 80px}
+    h1{font-size:2rem;margin:0 0 6px}
+    h2{font-size:1.1rem;margin:32px 0 10px;letter-spacing:.06em;text-transform:uppercase}
+    p{line-height:1.6}
+    ul{columns:2;column-gap:28px;padding-left:18px}
+    li{margin:6px 0;break-inside:avoid}
+    a{color:#1e3f7a}
+    @media(max-width:560px){ul{columns:1}}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Chatbot test site</h1>
+    <p>This is a minimal page for testing the SRABD chatbot. Tap the chat bubble in the bottom corner.</p>
+
+    <h2>Journals</h2>
+    <ul>
+      <li><a href="https://bjfn.org/index.php/bjfn">Bangladesh Journal of Food and Nutrition</a></li>
+      <li><a href="https://apjsa.org/index.php/apjsa">Asia Pacific Journal of Surgical Advances</a></li>
+      <li><a href="https://apjmi.org/index.php/apjmi">Asia Pacific Journal of Medical Innovations</a></li>
+      <li><a href="https://apjcr.org/index.php/apjcr">Asia Pacific Journal of Cancer Research</a></li>
+      <li><a href="https://apjnr.org/index.php/apjnr">Asia Pacific Journal of Nursing Research</a></li>
+      <li><a href="https://tajrmc.com">TAJ: Journal of Teachers Association</a></li>
+      <li><a href="https://jmsrp.org/index.php/jmsrp">IAR Journal of Medicine and Surgery Research</a></li>
+      <li><a href="https://bmcj.org/index.php/bmcj">Barind Medical College Journal</a></li>
+      <li><a href="https://nmcj.org/jnmc">Journal of Netrokona Medical College</a></li>
+      <li><a href="https://nmcjournal.org/nmcjournal">Naogaon Medical College Journal</a></li>
+      <li><a href="https://bjacr.org">Bangladesh Journal of Advanced Clinical Research</a></li>
+      <li><a href="https://feabd.com">International Journal of Forensic Expert Alliance</a></li>
+    </ul>
+
+    <h2>Contact</h2>
+    <p>+880 1717 505 678 · Laxmipur, Jhawtola, Rajshahi-6000, Bangladesh</p>
+  </main>
+
+  <!--
+    THE ONLY LINE YOU EDIT: replace data-api with your Cloudflare Worker address
+    (the one the "Deploy chatbot worker" GitHub Action printed), e.g.
+    https://srabd-chatbot.YOUR-SUBDOMAIN.workers.dev
+  -->
+  <script src="widget/srabd-chatbot.js" data-api="https://srabd-chatbot.YOUR-SUBDOMAIN.workers.dev" defer></script>
+</body>
+</html>
