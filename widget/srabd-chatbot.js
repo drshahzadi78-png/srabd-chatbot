@@ -45,7 +45,6 @@
           q: "Show me your journals",
           a: "SRABD hosts **12 journals**:\n" + journalList
         },
-        { label: "🔎 Indexing (DOAJ/PubMed)", q: "Is your journal indexed in DOAJ or PubMed?" },
         { label: "✍️ How to submit", q: "How do I submit my paper?", a: "SUBMIT" },
         { label: "💰 Fees & waivers", q: "What are the publication charges (APC)? Is there a waiver?" },
         { label: "⏱ Review time", q: "How long does peer review take?" },
@@ -54,8 +53,6 @@
       ],
       menu: [
         { q: "How can I check whether a journal is indexed?", a: "HOWCHECK" },
-        { q: "Is your journal indexed in DOAJ?" },
-        { q: "Is your journal indexed in PubMed?" },
         { q: "Is your journal in Scopus or Web of Science?" },
         { q: "Does the journal have an impact factor?" },
         { q: "Which journal is right for my paper?" },
@@ -75,7 +72,7 @@
         SUBMIT:
           "Each journal takes submissions on **its own website**:\n1. Open your journal from the list (tap **Our journals**)\n2. Register or log in\n3. Choose **Submissions / Make a submission** and follow the author guidelines\n\nNot sure which journal fits? Tell me your subject and I'll suggest one.",
         HOWCHECK:
-          "**Check indexing yourself (2 minutes):**\n- **DOAJ:** search the title or ISSN at [doaj.org](https://doaj.org)\n- **PubMed:** search the [NLM Catalog](https://www.ncbi.nlm.nih.gov/nlmcatalog). PubMed lists only journals accepted into MEDLINE or PubMed Central\n- **Scopus:** [scopus.com/sources](https://www.scopus.com/sources)\n- **Web of Science:** [Master Journal List](https://mjl.clarivate.com)\n- **ISSN:** [portal.issn.org](https://portal.issn.org)\n\nTell me which of our journals you're interested in and I'll share what is confirmed about it."
+          "**Check indexing yourself (2 minutes):**\n- **Scopus:** [scopus.com/sources](https://www.scopus.com/sources)\n- **Web of Science:** [Master Journal List](https://mjl.clarivate.com)\n- **ISSN:** [portal.issn.org](https://portal.issn.org)\n\nTell me which of our journals you're interested in and I'll share what is confirmed about it."
       }
     },
     bn: {
@@ -95,7 +92,6 @@
           q: "আপনাদের জার্নালগুলো দেখান",
           a: "SRABD-তে **১২টি জার্নাল** আছে:\n" + journalList
         },
-        { label: "🔎 ইনডেক্সিং (DOAJ/PubMed)", q: "আপনাদের জার্নাল কি DOAJ বা PubMed-এ ইনডেক্সড?" },
         { label: "✍️ কীভাবে সাবমিট করব?", q: "কীভাবে আমার পেপার সাবমিট করব?", a: "SUBMIT" },
         { label: "💰 ফি ও ওয়েভার", q: "প্রকাশনা ফি (APC) কত? ওয়েভার আছে কি?" },
         { label: "⏱ রিভিউ সময়", q: "পিয়ার রিভিউ করতে কত সময় লাগে?" },
@@ -104,8 +100,6 @@
       ],
       menu: [
         { q: "কোনো জার্নাল ইনডেক্সড কি না কীভাবে যাচাই করব?", a: "HOWCHECK" },
-        { q: "আপনাদের জার্নাল কি DOAJ-এ ইনডেক্সড?" },
-        { q: "আপনাদের জার্নাল কি PubMed-এ ইনডেক্সড?" },
         { q: "আপনাদের জার্নাল কি Scopus বা Web of Science-এ আছে?" },
         { q: "জার্নালের কি ইমপ্যাক্ট ফ্যাক্টর আছে?" },
         { q: "আমার পেপারের জন্য কোন জার্নাল উপযুক্ত?" },
@@ -125,7 +119,7 @@
         SUBMIT:
           "প্রতিটি জার্নাল **নিজস্ব ওয়েবসাইটে** সাবমিশন নেয়:\n1. **জার্নালসমূহ** থেকে আপনার জার্নাল খুলুন\n2. রেজিস্টার বা লগইন করুন\n3. **Submissions / Make a submission** বেছে নিয়ে লেখকের নির্দেশিকা অনুসরণ করুন\n\nকোন জার্নাল মানানসই বুঝতে না পারলে আপনার বিষয় বলুন, আমি প্রস্তাব করব।",
         HOWCHECK:
-          "**নিজে ইনডেক্সিং যাচাই করুন (২ মিনিট):**\n- **DOAJ:** [doaj.org](https://doaj.org)-এ নাম বা ISSN সার্চ করুন\n- **PubMed:** [NLM Catalog](https://www.ncbi.nlm.nih.gov/nlmcatalog)-এ খুঁজুন। PubMed-এ শুধু MEDLINE বা PubMed Central-এ গৃহীত জার্নাল থাকে\n- **Scopus:** [scopus.com/sources](https://www.scopus.com/sources)\n- **Web of Science:** [Master Journal List](https://mjl.clarivate.com)\n- **ISSN:** [portal.issn.org](https://portal.issn.org)\n\nআমাদের কোন জার্নাল নিয়ে জানতে চান বলুন, সেটির নিশ্চিত তথ্য জানাব।"
+          "**নিজে ইনডেক্সিং যাচাই করুন (২ মিনিট):**\n- **Scopus:** [scopus.com/sources](https://www.scopus.com/sources)\n- **Web of Science:** [Master Journal List](https://mjl.clarivate.com)\n- **ISSN:** [portal.issn.org](https://portal.issn.org)\n\nআমাদের কোন জার্নাল নিয়ে জানতে চান বলুন, সেটির নিশ্চিত তথ্য জানাব।"
       }
     }
   };
@@ -205,15 +199,15 @@
     ":host{all:initial}" +
     "*{box-sizing:border-box;font-family:'Segoe UI','Noto Sans Bengali','Kalpurush',Nirmala UI,system-ui,-apple-system,Roboto,Arial,sans-serif}" +
     ".wrap{position:fixed;bottom:20px;" + side + ":20px;z-index:2147483000;font-size:15px;line-height:1.5;color:#1b2a41}" +
-    ".launch{position:relative;width:60px;height:60px;border-radius:50%;border:0;cursor:pointer;background:" + cfg.color + ";color:#fff;" +
-    "box-shadow:0 6px 20px rgba(20,40,90,.35);display:flex;align-items:center;justify-content:center;transition:transform .15s}" +
-    ".launch:hover{transform:scale(1.07)}.launch svg{width:28px;height:28px;fill:#fff}" +
-    ".launch::after{content:'';position:absolute;top:2px;" + side + ":2px;width:14px;height:14px;border-radius:50%;background:" + cfg.accent + ";border:2px solid #fff}" +
-    ".nudge{position:absolute;bottom:70px;" + side + ":0;background:#fff;color:" + cfg.color + ";padding:9px 14px;border-radius:14px;white-space:nowrap;" +
-    "font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer;animation:pop .35s ease}" +
+    ".launch{position:relative;width:64px;height:64px;border-radius:50%;border:0;padding:0;cursor:pointer;background:" + cfg.color + ";" +
+    "box-shadow:0 6px 20px rgba(20,40,90,.35);display:flex;align-items:center;justify-content:center;transform:translateY(calc(var(--lift,0px) * -1));transition:transform .25s ease-out}" +
+    ".launch:hover{filter:brightness(1.12)}.launch svg{position:absolute;overflow:visible;pointer-events:none}" +
+    ".book{width:44px;height:44px}.orbit{left:-6px;top:-6px;width:76px;height:76px;fill:none}" +
+    ".nudge{position:absolute;bottom:calc(78px + var(--lift,0px));" + side + ":0;background:#fff;color:" + cfg.color + ";padding:9px 14px;border-radius:14px;white-space:nowrap;" +
+    "font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer;transition:bottom .25s ease-out;animation:pop .35s ease}" +
     ".nudge[hidden],.panel[hidden]{display:none}" +
     "@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}" +
-    ".panel{position:absolute;bottom:74px;" + side + ":0;width:380px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 110px);" +
+    ".panel{position:absolute;bottom:78px;" + side + ":0;width:380px;max-width:calc(100vw - 24px);height:560px;max-height:calc(100vh - 114px);" +
     "background:#fff;border-radius:16px;box-shadow:0 12px 40px rgba(15,30,70,.28);display:flex;flex-direction:column;overflow:hidden;animation:pop .25s ease}" +
     ".head{background:linear-gradient(135deg," + cfg.color + ",#2a5298);color:#fff;padding:12px 12px 12px 16px;display:flex;align-items:center;gap:8px}" +
     ".head b{display:block;font-size:16px}.head span{font-size:12px;opacity:.85}" +
@@ -239,7 +233,7 @@
     "input:focus{border-color:" + cfg.color + "}" +
     ".send{border:0;border-radius:50%;width:42px;height:42px;background:" + cfg.accent + ";cursor:pointer;display:flex;align-items:center;justify-content:center}" +
     ".send svg{width:20px;height:20px;fill:#fff}.send:disabled{opacity:.5;cursor:default}" +
-    "@media(max-width:480px){.wrap{bottom:14px;" + side + ":14px}.panel{position:fixed;left:8px;right:8px;bottom:84px;width:auto;max-width:none;height:calc(100vh - 110px)}}" +
+    "@media(max-width:480px){.wrap{bottom:14px;" + side + ":14px}.panel{position:fixed;left:8px;right:8px;bottom:86px;width:auto;max-width:none;height:calc(100vh - 114px)}}" +
     "</style>" +
     '<div class="wrap">' +
     '<div class="nudge" hidden></div>' +
@@ -250,7 +244,15 @@
     '<form><input type="text" maxlength="800" aria-label="Your question" autocomplete="off">' +
     '<button class="send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button></form>' +
     "</div>" +
-    '<button class="launch" aria-label="Open chat"><svg viewBox="0 0 24 24"><path d="M4 3h16a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 1-2z"/></svg></button>' +
+    '<button class="launch" aria-label="Open chat">' +
+    '<svg class="orbit" viewBox="0 0 76 76" aria-hidden="true"><circle cx="38" cy="38" r="35" stroke="' + cfg.accent + '" stroke-opacity=".25" stroke-width="3"/>' +
+    '<circle class="ring" cx="38" cy="38" r="35" pathLength="100" stroke="' + cfg.accent + '" stroke-width="3" stroke-linecap="round" stroke-dasharray="0 100" transform="rotate(-90 38 38)"/>' +
+    '<g class="spark"><circle cx="38" cy="3" r="6" fill="' + cfg.accent + '" stroke="#fff" stroke-width="2"/></g></svg>' +
+    '<svg class="book" viewBox="0 0 48 48" aria-hidden="true">' +
+    '<path d="M24 13C19 9 11 9 5 11v26c6-2 14-2 19 2 5-4 13-4 19-2V11c-6-2-14-2-19 2z" fill="#fff"/>' +
+    '<path d="M24 13v26M10 18h9M10 24h9M10 30h7M29 18h9M29 24h9M31 30h7" stroke="' + cfg.color + '" stroke-width="2" stroke-linecap="round" fill="none"/>' +
+    '<path class="page" d="M24 13C29 8 35 7 41 8v26c-6-1-12 1-17 5z" fill="#dce8fb" stroke="' + cfg.accent + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+    '</svg></button>' +
     "</div>";
 
   function $(sel) {
@@ -258,6 +260,33 @@
   }
   var panel = $(".panel"), nudge = $(".nudge"), msgs = $(".msgs"), chips = $(".chips");
   var form = $("form"), input = $("input"), sendBtn = $(".send"), launch = $(".launch"), langBtn = $(".lang");
+
+  // ---------- scroll-linked icon: pages turn, ring fills, button climbs ----------
+  var wrap = $(".wrap"), page = $(".page"), ring = $(".ring"), spark = $(".spark");
+  var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ticking = false;
+  function paint() {
+    ticking = false;
+    var y = window.pageYOffset || 0;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var p = max > 0 ? Math.min(1, Math.max(0, y / max)) : 0;
+    ring.setAttribute("stroke-dasharray", p * 100 + " 100");
+    ring.style.opacity = p > 0 ? 1 : 0;
+    if (calm) return;
+    spark.setAttribute("transform", "rotate(" + p * 360 + " 38 38)");
+    // one page turns for every 180px scrolled; scrolling up turns it back
+    var turn = Math.cos(((Math.max(0, y) % 180) / 180) * Math.PI);
+    page.setAttribute("transform", "translate(24 0) scale(" + turn + " 1) translate(-24 0)");
+    var climb = panel.hidden ? p * Math.min(220, window.innerHeight * 0.3) : 0;
+    wrap.style.setProperty("--lift", climb + "px");
+  }
+  function queuePaint() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(paint);
+  }
+  window.addEventListener("scroll", queuePaint, { passive: true });
+  window.addEventListener("resize", queuePaint);
 
   // ---------- chat logic ----------
   var history = store("srabd_chat_history") || []; // [{role, content}]
@@ -305,7 +334,7 @@
     var key = "other";
     var ans = null;
     if (/\b(fee|fees|apc|charge|charges|cost|waiver|koto taka)\b|ফি|খরচ|ওয়েভার/.test(s)) key = "fees";
-    else if (/index|doaj|pubmed|scopus|web of science|ইনডেক্স/.test(s)) ans = "HOWCHECK";
+    else if (/index|scopus|web of science|ইনডেক্স/.test(s)) ans = "HOWCHECK";
     else if (/review|কতদিন|কত সময়|রিভিউ/.test(s)) key = "review";
     else if (/submi|সাবমিট|জমা/.test(s)) ans = "SUBMIT";
     else if (/contact|phone|address|email|যোগাযোগ|ফোন|ঠিকানা/.test(s)) ans = "CONTACT";
@@ -444,6 +473,7 @@
   function open() {
     panel.hidden = false;
     nudge.hidden = true;
+    queuePaint();
     store("srabd_chat_open", true);
     if (!msgs.children.length) renderMessages();
     msgs.scrollTop = msgs.scrollHeight;
@@ -454,6 +484,7 @@
   function close() {
     panel.hidden = true;
     store("srabd_chat_open", false);
+    queuePaint();
   }
   launch.addEventListener("click", function () {
     panel.hidden ? open() : close();
@@ -467,6 +498,7 @@
   function mount() {
     renderChrome();
     document.body.appendChild(host);
+    queuePaint();
     if (store("srabd_chat_open")) open();
     else if (!store("srabd_chat_nudged")) {
       setTimeout(function () {
