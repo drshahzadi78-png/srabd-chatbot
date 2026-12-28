@@ -4,7 +4,7 @@
 //   - `null` means "not confirmed". The bot will NOT guess: it tells the researcher the fact is not
 //     confirmed and points them to the journal website / SRABD contact.
 //   - Fill a field ONLY with something that is true today and that you can show on the journal website.
-//   - `indexing` = list ONLY indexes where the journal is truly listed right now (e.g. "DOAJ", "Google Scholar",
+//   - `indexing` = list ONLY indexes where the journal is truly listed right now (e.g. "Google Scholar",
 //     "Crossref DOI", "BanglaJOL"). Do not add "applied" or "under review" here - use `inProgress` for that if you
 //     want the bot to mention it.
 //   - `metrics` = e.g. "SJIF 2025: 5.2 (certificate received)".
