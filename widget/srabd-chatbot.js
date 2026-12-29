@@ -203,6 +203,12 @@
     "box-shadow:0 6px 20px rgba(20,40,90,.35);display:flex;align-items:center;justify-content:center;transform:translateY(calc(var(--lift,0px) * -1));transition:transform .25s ease-out}" +
     ".launch:hover{filter:brightness(1.12)}.launch svg{position:absolute;overflow:visible;pointer-events:none}" +
     ".book{width:44px;height:44px}.orbit{left:-6px;top:-6px;width:76px;height:76px;fill:none}" +
+    ".think .page{transform-origin:24px 0;animation:flip .5s linear infinite}@keyframes flip{from{transform:scaleX(1)}to{transform:scaleX(-1)}}" +
+    ".x-mark,.x-badge,.x-zz,.x-shut{opacity:0;transition:opacity .25s,transform .3s}" +
+    ".x-mark{transform:translateY(-10px)}.mail .x-mark{opacity:1;transform:none}" +
+    ".badge .x-badge,.sleep .x-zz,.end .x-shut{opacity:1}.badge .book,.end .book{opacity:0}" +
+    ".book{transition:transform .5s,opacity .25s}.sleep .book{transform:scaleY(.55)}.sleep .x-zz{animation:zz 2s ease-in-out infinite}@keyframes zz{50%{transform:translateY(-6px)}}" +
+    "@media(prefers-reduced-motion:reduce){.page,.x-zz{animation:none!important}}" +
     ".nudge{position:absolute;bottom:calc(78px + var(--lift,0px));" + side + ":0;background:#fff;color:" + cfg.color + ";padding:9px 14px;border-radius:14px;white-space:nowrap;" +
     "font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.18);cursor:pointer;transition:bottom .25s ease-out;animation:pop .35s ease}" +
     ".nudge[hidden],.panel[hidden]{display:none}" +
@@ -252,6 +258,12 @@
     '<path d="M24 13C19 9 11 9 5 11v26c6-2 14-2 19 2 5-4 13-4 19-2V11c-6-2-14-2-19 2z" fill="#fff"/>' +
     '<path d="M24 13v26M10 18h9M10 24h9M10 30h7M29 18h9M29 24h9M31 30h7" stroke="' + cfg.color + '" stroke-width="2" stroke-linecap="round" fill="none"/>' +
     '<path class="page" d="M24 13C29 8 35 7 41 8v26c-6-1-12 1-17 5z" fill="#dce8fb" stroke="' + cfg.accent + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+    '</svg>' +
+    '<svg class="orbit" viewBox="0 0 76 76" aria-hidden="true">' +
+    '<g class="x-shut"><rect x="25" y="21" width="28" height="34" rx="3" fill="#fff"/><path d="M31 21v34" stroke="' + cfg.color + '" stroke-width="2"/><circle cx="43" cy="38" r="7" fill="' + cfg.accent + '"/></g>' +
+    '<g class="x-badge"><text class="x-code" x="38" y="43" text-anchor="middle" font-size="13" font-weight="700" fill="#fff"></text></g>' +
+    '<path class="x-mark" d="M54 8h12v22l-6-5-6 5z" fill="' + cfg.accent + '" stroke="#fff" stroke-width="1.5"/>' +
+    '<text class="x-zz" x="52" y="10" font-size="15" font-weight="700" fill="' + cfg.color + '">z z</text>' +
     '</svg></button>' +
     "</div>";
 
@@ -366,6 +378,7 @@
     }
 
     busy = true;
+    wrap.classList.add("think");
     sendBtn.disabled = true;
     var typing = document.createElement("div");
     typing.className = "m bot";
@@ -398,8 +411,10 @@
       })
       .then(function () {
         busy = false;
+        wrap.classList.remove("think");
+        if (panel.hidden) wrap.classList.add("mail");
         sendBtn.disabled = false;
-        input.focus();
+        if (!panel.hidden) input.focus();
       });
   }
 
@@ -472,6 +487,7 @@
 
   function open() {
     panel.hidden = false;
+    wrap.classList.remove("mail", "sleep");
     nudge.hidden = true;
     queuePaint();
     store("srabd_chat_open", true);
@@ -489,11 +505,78 @@
   launch.addEventListener("click", function () {
     panel.hidden ? open() : close();
   });
-  nudge.addEventListener("click", open);
+  nudge.addEventListener("click", function () {
+    if (callMode) { location.href = "tel:" + cfg.phone.replace(/[^+0-9]/g, ""); return; }
+    var q = hintQ;
+    open();
+    if (q) input.value = q;
+  });
   $(".x").addEventListener("click", close);
   document.addEventListener("keydown", function (e) {
     if (e.key === "Escape" && !panel.hidden) close();
   });
+
+  // ---------- smart icon: section hints, journal badge, end seal, sleep ----------
+  var HINTS = [
+    { re: /journal|জার্নাল/i, en: ["Looking for a journal?", "Which journal suits my research?"], bn: ["জার্নাল খুঁজছেন?", "আমার গবেষণার জন্য কোন জার্নাল ভালো?"] },
+    { re: /service|সেবা/i, en: ["Need a service?", "What services do you offer?"], bn: ["কোন সেবা লাগবে?", "আপনারা কী কী সেবা দেন?"] },
+    { re: /submit|জমা/i, en: ["Ready to submit?", "How do I submit a paper?"], bn: ["পেপার জমা দেবেন?", "পেপার কীভাবে জমা দেব?"] }
+  ];
+  var seen = {}, hintQ = "", callMode = false, hideTimer, idleTimer, scanTimer, atEnd = false;
+  function hint(text, q, tel) {
+    if (!panel.hidden) return;
+    hintQ = q; callMode = !!tel;
+    nudge.textContent = text;
+    nudge.hidden = false;
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(function () { nudge.hidden = true; }, 6000);
+  }
+  function scan() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var end = max > 100 && window.pageYOffset >= max - 8;
+    wrap.classList.toggle("end", end);
+    if (end) {
+      if (!atEnd) hint("📞 " + cfg.phone, "", true);
+      atEnd = true;
+      return;
+    }
+    atEnd = false;
+    var heads = document.querySelectorAll("h2,h3");
+    for (var i = 0; i < heads.length; i++) {
+      var top = heads[i].getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.6) continue;
+      for (var k = 0; k < HINTS.length; k++) {
+        if (!seen[k] && HINTS[k].re.test(heads[i].textContent)) {
+          seen[k] = true;
+          hint(HINTS[k][lang][0], HINTS[k][lang][1]);
+          return;
+        }
+      }
+    }
+  }
+  function wake() {
+    wrap.classList.remove("sleep");
+    clearTimeout(idleTimer);
+    idleTimer = setTimeout(function () {
+      if (panel.hidden && !busy) wrap.classList.add("sleep");
+    }, 20000);
+  }
+  ["scroll", "pointermove", "pointerdown", "keydown"].forEach(function (ev) {
+    window.addEventListener(ev, wake, { passive: true });
+  });
+  window.addEventListener("scroll", function () {
+    clearTimeout(scanTimer);
+    scanTimer = setTimeout(scan, 200);
+  }, { passive: true });
+  var CODES = { "bjfn.org": "BJFN", "apjsa.org": "APJSA", "apjmi.org": "APJMI", "apjcr.org": "APJCR", "apjnr.org": "APJNR", "tajrmc.com": "TAJ", "jmsrp.org": "IAR", "bmcj.org": "BMCJ", "nmcj.org": "NMCJ", "nmcjournal.org": "NAMCJ", "bjacr.org": "BJACR", "feabd.com": "FEA" };
+  function badge(e) {
+    var a = e.target.closest && e.target.closest("a[href]");
+    var code = a && CODES[a.hostname.replace(/^www\./, "")];
+    if (code) $(".x-code").textContent = code;
+    wrap.classList.toggle("badge", !!code);
+  }
+  document.addEventListener("pointerover", badge);
+  wake();
 
   function mount() {
     renderChrome();
